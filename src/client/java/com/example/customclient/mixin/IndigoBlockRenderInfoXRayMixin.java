@@ -1,0 +1,31 @@
+package com.example.customclient.mixin;
+
+import com.example.customclient.mod.builtin.XRayMod;
+import net.fabricmc.fabric.impl.client.indigo.renderer.render.BlockRenderInfo;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * XRay hook for the Fabric Indigo terrain renderer. After Indigo prepares the
+ * layer of the block it is about to buffer, this mixin moves transparent
+ * hidden blocks (Transparent mode, and Custom mode below 100% Opacity) to the
+ * translucent chunk layer. Every other block keeps the layer Indigo chose.
+ */
+@Mixin(BlockRenderInfo.class)
+public abstract class IndigoBlockRenderInfoXRayMixin {
+	@Shadow
+	private ChunkSectionLayer defaultLayer;
+
+	@Inject(method = "prepareForBlock", at = @At("TAIL"))
+	private void customclient$xrayBlockLayer(BlockPos pos, BlockState state, CallbackInfo info) {
+		if (XRayMod.isAlphaHidden(state)) {
+			this.defaultLayer = ChunkSectionLayer.TRANSLUCENT;
+		}
+	}
+}

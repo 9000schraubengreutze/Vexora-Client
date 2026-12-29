@@ -1,0 +1,42 @@
+{
+	"required": true,
+	"package": "com.example.customclient.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"AvatarRendererNametagsMixin",
+		"BlockXRayMixin",
+		"ClientCommonPacketListenerImplMixin",
+		"ClientPacketListenerAutoPotMixin",
+		"ClientPacketListenerPopCounterMixin",
+		"EntityGlowMixin",
+		"EntityHitboxMixin",
+		"EntityNoWebMixin",
+		"EntityRendererNametagsMixin",
+		"EntityVelocityMixin",
+		"FogRendererMixin",
+		"GameRendererAccessor",
+		"GameRendererViewBobMixin",
+		"IndigoAbstractTerrainRenderContextWallhackMixin",
+		"IndigoAbstractTerrainRenderContextXRayMixin",
+		"IndigoBlockRenderInfoWallhackMixin",
+		"IndigoBlockRenderInfoXRayMixin",
+		"IndigoTerrainRenderContextWallhackMixin",
+		"IndigoTerrainRenderContextXRayMixin",
+		"LevelRendererEspMixin",
+		"LevelRendererWallhackMixin",
+		"LightTextureMixin",
+		"LivingEntityAccessor",
+		"LivingEntityStepMixin",
+		"LocalPlayerUseItemMixin",
+		"MinecraftAccessor",
+		"MinecraftGlowMixin",
+		"ModelBlockRendererXRayMixin",
+		"MultiPlayerGameModeMixin",
+		"PlayerTravelMixin",
+		"SectionCompilerXRayMixin",
+		"ToastManagerAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

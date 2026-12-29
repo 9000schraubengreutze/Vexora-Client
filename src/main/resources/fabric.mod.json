@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "customclient",
+	"version": "${version}",
+	"name": "VEXORA",
+	"description": "VEXORA client for Minecraft Java 1.21.11 with a small, extensible custom mod system. Write your own mods as Java classes and control them from an in-game HUD.",
+	"authors": [
+		"You"
+	],
+	"license": "MIT",
+	"icon": "assets/customclient/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.example.customclient.CustomClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "customclient.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
