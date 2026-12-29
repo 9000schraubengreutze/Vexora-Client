@@ -1,0 +1,33 @@
+# Local tools, game files, logs and assistant metadata
+_local_and_tools/
+.tools/
+run/
+logs/
+.freebuff/
+.cloud-attachments/
+
+# Release output (keep the JAR local and upload it to GitHub Releases)
+release/
+
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# Java crash / profiling files
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
